@@ -1,4 +1,4 @@
-This is a summary of all of Sia's commands. Arguments surrounded by <> are required, and arguments surrounded by [] are optional. Do not include <> nor [] when running commands!
+### **This is a summary of all of Sia's commands. Arguments surrounded by `<>` are required, and arguments surrounded by `[]` are optional. Do not include `<>` nor `[]` when running commands!**
 
 # 📜 **General Commands**
 
@@ -22,7 +22,7 @@ Shows information about the provided user, or yourself if you don't include any 
 
 # 📜 **Moderation Commands**
 
-These commands can be run if a user's native Discord permissions would allow using the command, or if they have the designated mod role (see the Settings commands below).
+### **These commands can be run if a user's native Discord permissions would allow using the command, or if they have the designated mod role (see the Settings commands below).**
 
 `/kick <@users or user IDs...> [reason]`
 Kicks all of the provided users (or user IDs). If a reason is included, that reason is used in the audit log and moderation log.
@@ -66,9 +66,97 @@ Checks how many strikes a user has, as well as their current mute and/or ban sta
 `/reason [case number] <reason>`
 Edits a reason in the Moderation Log. If no case number is provided, Sia will search the log for the most-recent case that has no provided reason.
 
+# 📜 **Music Commands**
+### **These commands are related to playing music, available to all users. If a TextChannel is set, these commands can only be used in that channel.**
+
+`/nowplaying (or np or current)`
+Shows information about the song that is currently playing (name, user that added it, current timestamp, and song URL)
+
+`/play`
+Shows the play commands. If the player is paused, it resumes the player.
+
+`/play <URL>`
+Plays the song or stream at the provided URL. Supported locations include (but are not limited to): YouTube (and playlists), SoundCloud, BandCamp, Vimeo, and Twitch. Local files or URLs of the following formats are also supported: MP3, FLAC, WAV, Matroska/WebM (AAC, Opus or Vorbis codecs), MP4/M4A (AAC codec), OGG streams (Opus, Vorbis and FLAC codecs), AAC streams, Stream playlists (M3U and PLS)
+
+`/play <song name>`
+Plays the top YouTube result for the specified song name
+
+`/play playlist <playlistname> (or play pl <playlistname>)`
+Plays all songs in the specified playlist. There must already be a playlist of the specified name in the Playlists folder
+
+`/playlists`
+Shows available playlists. These playlists must be inside the Playlists folder.
+
+`/queue [pagenum] (or list [pagenum])`
+Shows songs in the queue. If no page number is provided, it defaults to the first page.
+
+`/remove <songnum> (or delete <songnum>)`
+Removes the song at the provided position in the queue. You can only remove songs that you added, unless you are an Admin or have the specified DJ role.
+
+`/remove all (or delete all)`
+Removes all songs that you have added to the queue
+
+`/search <query> (or ytsearch <query>)`
+Shows the top YouTube results for a search and allows you to select one to add to the queue
+
+`/scsearch <query>`
+Shows the top SoundCloud results for a search and allows you to select one to add to the queue
+
+`/shuffle`
+Shuffles (changes the order, randomly) of songs that you have added to the queue
+
+`/skip (or voteskip)`
+Skips a song if you added it. If you didn't add it, it adds your vote to skip it. Approximately 60% of active listeners need to vote to skip a song for it to be skipped.
+
+# 📜 **DJ Commands**
+### **All Admins can automatically use DJ commands. Admins can also assign one server role to be the "DJ role," which allows anyone with that role to use these commands as well.**
+
+`/forceskip (or modskip)`
+Forcibly skips the current song, regardless of who added it and how many votes there are to skip it
+
+`/pause`
+Pauses the player. The player remains paused until a DJ or Admin uses the play command
+
+`/playnext <song name | URL>`
+Places a single song at the front of the queue to play next (or begins playing if nothing is currently playing)
+
+`/repeat [on | off]`
+Puts the player in (or takes it out of) repeat mode. In repeat mode, when songs end naturally (not removed or skipped), they get put back into the queue.
+
+`/skipto <position>`
+Skips forward in the queue to the provided song number, playing that song and removing any songs before that from the queue
+
+`/stop`
+Clears the queue, ends the current song, and leaves the voice channel
+
+`/volume [0-150] (or vol [0-150])`
+Shows or sets the current volume. For best performance, it is recommended to leave this at 100 and adjust volume on an individual basis within Discord
+
+# 📜 **Admin Commands**
+Admin commands can be used by anyone with the Manage Server permission.
+
+`/setdj <rolename>`
+Sets the DJ role. Users with this role will be able to use DJ commands.
+
+`/setdj none`
+Clears the DJ role. Only Admins will be able to use the DJ commands.
+
+`/settc <channel>`
+Sets the text channel for music commands. Using music commands in other channels will result in them being deleted (if possible), and a warning sent via DMs to use the correct channel. Additionally, if the bot has the Manage Channel permission in the set channel, it will adjust the topic to show the current track.
+
+`/settc none`
+Clears the text channel
+
+`/setvc <channel>`
+Sets the voice channel for playing music. When set, the bot will only connect to the specified channel when users attempt to play music.
+
+`/setvc none`
+Clears the voice channel for playing music. This means that users can play music from any channel that the bot can connect to (if the bot is not already in a different channel)
+
+
 # 📜 **Settings Commands**
 
-These commands control various Sia settings. The Manage Server permission is needed to use these commands.
+### **These commands control various Sia settings. The Manage Server permission is needed to use these commands.**
 
 `/setup`
 Performs server setup. See Getting Started for more information.
@@ -105,7 +193,7 @@ Shows the server's current settings.
 
 # 📜 **Automod Commands**
 
-Please see the Auto Moderation page for more in-depth descriptions of these features. All of these commands require the Manage Server permission to use.
+### **Please see the Auto Moderation page for more in-depth descriptions of these features. All of these commands require the Manage Server permission to use.**
 
 `/antiinvite <strikes>`
 Sets the number of strikes a user receives when they post a Discord invite link
@@ -148,7 +236,7 @@ Removes a role or channel from the ignore list. See Ignoring Roles and Channels 
 
 # 📜 **Tools Commands**
 
-These commands provide other useful tools for moderation and server management.
+### **These commands provide other useful tools for moderation and server management.**
 
 `/announce <#channel> <rolename> | <message>`
 Pings a role with an announcement in the specified channel. If the role is not mentionable, it will make it mentionable in order to send the message, and then make it unmentionable again.
