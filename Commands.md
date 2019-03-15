@@ -132,7 +132,7 @@ Clears the queue, ends the current song, and leaves the voice channel
 `/volume [0-150] (or vol [0-150])`
 Shows or sets the current volume. For best performance, it is recommended to leave this at 100 and adjust volume on an individual basis within Discord
 
-# 📜 **Admin Commands**
+# 📜 **Music Admin Commands**
 Admin commands can be used by anyone with the Manage Server permission.
 
 `/setdj <rolename>`
@@ -153,10 +153,30 @@ Sets the voice channel for playing music. When set, the bot will only connect to
 `/setvc none`
 Clears the voice channel for playing music. This means that users can play music from any channel that the bot can connect to (if the bot is not already in a different channel)
 
+# 📜 **Music Admin Commands**
+### These commands can only be used by the guild (server) owner 
 
-# 📜 **Settings Commands**
+`/autoplaylist <playlistname>`
+Sets the default playlist for the server, which plays when the queue is empty and when the bot starts up (identical to playlist setdefault)
 
-### **These commands control various Sia settings. The Manage Server permission is needed to use these commands.**
+`/playlist append <playlistname> <item> | [item] | [item]...`
+Adds items to an existing playlist. Items must be urls. To add a YouTube search, it must be in the form "ytsearch:query". For a SoundCloud search, use "scsearch:query".
+
+`/playlist delete <playlistname>`
+Deletes the playlist file for a playlist
+
+`/playlist make <playlistname>`
+Creates a new, empty playlist
+
+`/playlist setdefault <playlistname>`
+Sets the default playlist for the server, which plays when the queue is empty and when the bot starts up
+
+`/playlist setdefault none`
+Clears the default playlist
+
+# 📜 **Guild (server) Moderator Settings Commands**
+
+### **These commands control various Sia settings within a Guild(Server). The Manage Server permission is needed to use these commands.**
 
 `/setup`
 Performs server setup. See Getting Started for more information.
@@ -256,4 +276,37 @@ Deletes any invites with uses less than or equal to the provided number. By defa
 
 `/lookup <ID | invite>`
 Finds information about a user or guild via ID (for either) or an invite code (for guilds only). All information found in this way is information that Discord makes publicly-available, and is not impacted by Sia being in the guilds nor having mutual servers with the user.
+
+
+# 📜 **Entertainment Commands**
+
+### These are just some fun commands for individuals within a Guild(Server)
+
+`/gif [search query]`
+Searches for a gif based on a query parameter
+
+# 📜 **Informational Commands**
+
+### These are commands which provide information from across the web
+
+`/cryptoadmin` 
+Show CryptoCompare API information in debug (Bot Owner ONLY)
+
+`/crypto -coin <XLM> -cur [BTC] -cur [USD]`
+Look up crypto specific information (Must use ticker): 
+- Single Coin, Single Price: `/crypto -coin XLM -cur USD`
+- Single Coin, Multiple Prices: `/crypto -coin XLM -cur USD -cur BTC -cur EUR`
+
+`/cryptoinfo <Coin_Ticker>  ex. /cryptoinfo XLM `
+Searches for information for a particular coin
+
+`/cryptonews <searchword>`
+Crypto Currency news!\n" +
+- To view the top 5 news stories of the day use: `/cnews`
+- To try to find an article based off of a keyword use: `/cnews [keyword]`
+
+`/weather <now/forecast> <zip code> [C/F]`
+Finds the current or 5 day forecast by a zip code. Only tested for US towns.
+
+
 
