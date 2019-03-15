@@ -195,6 +195,31 @@ Then run:
 
 For more information refer to [Using Docker and Docker-Compose][], this page also contains information on the docker-compose sub-generator (`jhipster docker-compose`), which is able to generate docker configurations for one or several JHipster applications.
 
+# Development of New Database Tables
+
+When developing new database tables, utilize [jHipster's toolset][] (jdl or cli). This will ensure proper generation of source files as well as the Liquibase configurations. You may then go into the "domain/entity" of the new class and add proper fetching, relationships, etc. 
+
+If you choose not to use this tool. Key items you must update/create are:
+- Liquibase Files
+- Proper RESTController
+- Proper Service Interface and Implementation
+- Proper Repository queries. (only used named SQL queries if needed)
+- Add the new service to the ServiceManager for access within the app
+- Create all ReactJS files (entity, redux store, etc..)
+
+If you're unfamiliar with this process, try creating a new Feature Request or join our Discord and we can slate the new item for development or help you through the process.
+
+# Development of New Commands
+
+**When creating new commands and is/are database driven, please follow the steps above first.**
+
+All commands are broken up by the "category" of which they fall into. If a new category is required for new commands, you should run this by one of the owners of this bot in our Discord. 
+
+If the command consists of multiple command classes where the commands all require the same Discord Category, permissions, base routines. You should consider creating an AbstractCommand class which all your new commands extend.
+
+If the commands with have subcommands attached to them, create inner classes, and turn the inner classes into children of the main command.
+
+[jHipster's toolset]: https://www.jhipster.tech/creating-an-entity/
 [jhipster homepage and latest documentation]: https://www.jhipster.tech
 [jhipster 5.8.2 archive]: https://www.jhipster.tech/documentation-archive/v5.8.2
 [using jhipster in development]: https://www.jhipster.tech/documentation-archive/v5.8.2/development/
