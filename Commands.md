@@ -82,10 +82,13 @@ Plays the song or stream at the provided URL. Supported locations include (but a
 Plays the top YouTube result for the specified song name
 
 `/play playlist <playlistname> (or play pl <playlistname>)`
-Plays all songs in the specified playlist. There must already be a playlist of the specified name in the Playlists folder
+Plays all songs in the specified playlist. There must already be a created playlist for the User or a Default Guild Playlist
 
-`/playlists`
-Shows available playlists. These playlists must be inside the Playlists folder.
+`/playlist`
+Displays various playlist commands for users
+
+`/gplaylist`
+Displays various playlist commands for guilds.
 
 `/queue [pagenum] (or list [pagenum])`
 Shows songs in the queue. If no page number is provided, it defaults to the first page.
@@ -259,13 +262,18 @@ Removes a role or channel from the ignore list. See Ignoring Roles and Channels 
 ### **These commands provide other useful tools for moderation and server management.**
 
 `/announce <#channel> <rolename> | <message>`
+
 Pings a role with an announcement in the specified channel. If the role is not mentionable, it will make it mentionable in order to send the message, and then make it unmentionable again.
 Examples:
 
 `/announce #updates UpdateRoleName | Hey guys this is an update`
+
 `/announce update_channel_name Role Name | This is an announcement!`
+
 `/announce #announcements Members | Hey members, check this out!!`
+
 `/audit <ALL | FROM | ACTION> [user or action]`
+
 Finds recent audit log entries (all entries, entries from a certain user, or entries of a specific action type) and displays them in a mobile-friendly format.
 
 `/dehoist [symbol]`
@@ -301,7 +309,7 @@ Look up crypto specific information (Must use ticker):
 Searches for information for a particular coin
 
 `/cryptonews <searchword>`
-Crypto Currency news!\n" +
+Crypto Currency news!
 - To view the top 5 news stories of the day use: `/cnews`
 - To try to find an article based off of a keyword use: `/cnews [keyword]`
 
